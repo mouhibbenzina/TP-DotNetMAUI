@@ -1,5 +1,7 @@
 ﻿# TP .NET MAUI Â· ISET Zaghouan
 
+<p align="center"><img src="iset-logo.jpeg" alt="ISET Zaghouan" width="72"></p>
+
 TPs et projet .NET MAUI.
 
 ## Contenu
