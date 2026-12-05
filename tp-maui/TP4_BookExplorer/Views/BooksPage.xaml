@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TP4_BookExplorer.ViewModels"
+             x:Class="TP4_BookExplorer.Views.BooksPage"
+             Title="BookExplorer">
+    <ContentPage.BindingContext>
+        <vm:BooksViewModel />
+    </ContentPage.BindingContext>
+
+    <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding LoadBooksCommand}">
+        <CollectionView x:Name="booksView" ItemsSource="{Binding Books}"
+                        SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="8" Padding="8" StrokeShape="RoundRectangle 8">
+                        <Grid ColumnDefinitions="90,*">
+                            <Image Source="{Binding ImageUrl}" HeightRequest="120" WidthRequest="80" Aspect="AspectFill" />
+                            <VerticalStackLayout Grid.Column="1" Padding="8">
+                                <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                <Label Text="{Binding Author}" FontSize="Small" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

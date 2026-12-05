@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="TP4_BookExplorer.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:TP4_BookExplorer.Views"
+       FlyoutBehavior="Disabled"
+       Title="BookExplorer">
+    <TabBar>
+        <ShellContent Title="Livres" ContentTemplate="{DataTemplate views:BooksPage}" Route="books" />
+        <ShellContent Title="Favoris" ContentTemplate="{DataTemplate views:FavoritesPage}" Route="favorites" />
+    </TabBar>
+</Shell>

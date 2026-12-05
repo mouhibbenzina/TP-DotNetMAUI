@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TP4_BookExplorer.ViewModels"
+             x:Class="TP4_BookExplorer.Views.BookDetailPage"
+             Title="{Binding Book.Title}">
+    <ContentPage.BindingContext>
+        <vm:BookDetailViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid Padding="12" RowSpacing="12" RowDefinitions="Auto,Auto,Auto,*,Auto">
+        <Image Source="{Binding Book.ImageUrl}" HeightRequest="200" Aspect="AspectFit" />
+        <Label Grid.Row="1" Text="{Binding Book.Title}" FontAttributes="Bold" FontSize="Large" />
+        <Label Grid.Row="2" Text="{Binding Book.Author}" FontSize="Small" TextColor="Gray" />
+        <ScrollView Grid.Row="3">
+            <Label Text="{Binding Book.Description}" />
+        </ScrollView>
+        <Button Grid.Row="4" Text="Ajouter aux favoris" Command="{Binding AddFavoriteCommand}" />
+    </Grid>
+</ContentPage>

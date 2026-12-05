@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TP2_Weather.WeatherPage"
+             Title="TP2 - Weather">
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Entry x:Name="cityEntry" Placeholder="Ville (ex : Tunis)" Text="Tunis" />
+        <Button Text="Get Weather" Clicked="OnGetWeatherClicked" />
+        <Label Text="{Binding Title}" FontSize="Large" FontAttributes="Bold" />
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+            <Label Text="Température" /><Label Grid.Column="1" Text="{Binding Temperature}" />
+            <Label Grid.Row="1" Text="Vent" /><Label Grid.Row="1" Grid.Column="1" Text="{Binding Wind}" />
+            <Label Grid.Row="2" Text="Humidité" /><Label Grid.Row="2" Grid.Column="1" Text="{Binding Humidity}" />
+            <Label Grid.Row="3" Text="Ciel" /><Label Grid.Row="3" Grid.Column="1" Text="{Binding Visibility}" />
+            <Label Grid.Row="4" Text="Lever" /><Label Grid.Row="4" Grid.Column="1" Text="{Binding Sunrise}" />
+            <Label Grid.Row="5" Text="Coucher" /><Label Grid.Row="5" Grid.Column="1" Text="{Binding Sunset}" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
